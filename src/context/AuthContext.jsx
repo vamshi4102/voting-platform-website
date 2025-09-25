@@ -1,9 +1,16 @@
-import React, { useState, useContext, createContext } from "react";
+import React, { useState, useContext, createContext,useEffect } from "react";
 import api from "../utils/axios";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState("");
+
+
+  useEffect(() => {
+    const token =  localStorage.getItem("authToken");
+    setToken(token);
+  }, [])
+  
 
   const loginNow = (credentials) => {
     api

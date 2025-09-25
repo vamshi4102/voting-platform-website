@@ -1,12 +1,27 @@
-import React from 'react'
-
+import React, { useEffect } from "react";
+import "./styles/poll.css";
+import PollCard from "../components/PollCard";
+import { usePolls } from "../context/PollContext";
 function Polls() {
-  
+  const { getPolls, polls } = usePolls();
+  console.log("polls--polls", polls);
+  useEffect(() => {
+    getPolls();
+  }, []);
+
   return (
-    <div>
-      <h1>Polls</h1>
+    <div className="container d-flex justify-items-center">
+      <div className="col-md-8">
+        <div className="header p-5">
+          <h1>Participate in voting</h1>
+          <p>Voting is not only our right—it is our power" — Loung Ung.</p>
+        </div>
+        <div className="body">
+          {polls && polls?.posts?.map((poll) => <PollCard poll={poll} />)}
+        </div>
+      </div>
     </div>
-  )
+  );
 }
 
-export default Polls
+export default Polls;

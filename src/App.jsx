@@ -5,9 +5,11 @@ import Polls from "./screens/Polls";
 import PollDetails from "./screens/PollDetails";
 import { AuthProvider } from "./context/AuthContext";
 import SecureCheck from "./utils/secure-check";
+import { PollProvider } from "./context/PollContext";
 function App() {
   return (
     <AuthProvider>
+      <PollProvider>
       <Router>
         <Routes>
           <Route path="/" element={<Login />} />
@@ -17,6 +19,7 @@ function App() {
           </Route>
         </Routes>
       </Router>
+      </PollProvider>
     </AuthProvider>
   );
 }
