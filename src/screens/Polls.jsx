@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import "./styles/poll.css";
 import PollCard from "../components/PollCard";
 import { usePolls } from "../context/PollContext";
+import { Link } from "react-router-dom";
 function Polls() {
   const { getPolls, polls } = usePolls();
   console.log("polls--polls", polls);
@@ -15,6 +16,7 @@ function Polls() {
         <div className="header p-5">
           <h1>Participate in voting</h1>
           <p>Voting is not only our right—it is our power" — Loung Ung.</p>
+          <Link to={"/add-poll"}>Add poll</Link>
         </div>
         <div className="body">
           {polls && polls?.posts?.map((poll) => <PollCard poll={poll} />)}
